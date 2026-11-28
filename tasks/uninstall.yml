@@ -65,6 +65,7 @@
               {{ prowlarr_container_network }}
           register: prowlarr_network_deletion_result
           changed_when: prowlarr_container_network in prowlarr_network_deletion_result.stdout
+          failed_when: prowlarr_network_deletion_result.rc != 0 and 'not found' not in prowlarr_network_deletion_result.stderr
 
 - name: Check existence of Prowlarr local data path
   ansible.builtin.stat:
