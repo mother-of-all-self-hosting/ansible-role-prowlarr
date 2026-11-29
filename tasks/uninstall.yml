@@ -55,7 +55,7 @@
           community.docker.docker_network:
             name: "{{ prowlarr_container_network }}"
             state: absent
-          register: prowlarr_network_deletion_result
+          register: prowlarr_network_deletion_result_ansible_module
 
         - name: Ensure Prowlarr container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -63,9 +63,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ prowlarr_container_network }}
-          register: prowlarr_network_deletion_result
-          changed_when: prowlarr_container_network in prowlarr_network_deletion_result.stdout
-          failed_when: prowlarr_network_deletion_result.rc != 0 and 'not found' not in prowlarr_network_deletion_result.stderr
+          register: prowlarr_network_deletion_result_command
+          changed_when: prowlarr_container_network in prowlarr_network_deletion_result_command.stdout
+          failed_when: prowlarr_network_deletion_result_command.rc != 0 and 'not found' not in prowlarr_network_deletion_result_command.stderr
 
 - name: Check existence of Prowlarr local data path
   ansible.builtin.stat:
