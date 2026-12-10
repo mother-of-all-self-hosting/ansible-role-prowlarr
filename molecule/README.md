@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -52,6 +52,10 @@ Tests a standard Prowlarr installation.
 The scenario deliberately configures nothing the way Prowlarr would configure itself, so that every assertion is attributable to the role: a port that is not Prowlarr's built-in `9696`, a timezone that is neither the role's default nor the test host's, a fixed API key and instance name, a uid the test image does not carry, and an additional volume whose marker file is read back from inside the container. It then asserts that the running Prowlarr reports the version [`defaults/main.yml`](../defaults/main.yml) pins, and creates a tag through the API which it reads back out of the SQLite database on the host side of the bind mount.
 
 It also starts a second, completely unconfigured container from the same image as a negative control. That one answers `200` on `/`, on `/login` and on any path that does not exist, replies to `/ping`, and hands out its own API key on `/initialize.json` — which is why none of the assertions above gate on a status code alone.
+
+### `default-stale-container`
+
+Tests that Prowlarr is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
