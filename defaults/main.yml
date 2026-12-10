@@ -222,7 +222,7 @@ prowlarr_container_cleanup_command: |
   exit 1
 
 # Specify the timezone
-prowlarr_environment_variables_tz: "Etc/UTC"
+prowlarr_environment_variables_tz: UTC
 
 # Additional environment variables.
 prowlarr_environment_variables_additional_variables: ""
