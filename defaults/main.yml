@@ -37,6 +37,13 @@ prowlarr_container_image_registry_prefix: "{{ prowlarr_container_image_registry_
 prowlarr_container_image_registry_prefix_upstream: "{{ prowlarr_container_image_registry_prefix_upstream_default }}"
 prowlarr_container_image_registry_prefix_upstream_default: ghcr.io/
 
+prowlarr_container_image_self_build: false
+prowlarr_container_image_self_build_name: "linuxserver/prowlarr:{{ prowlarr_container_image_self_build_repo_version }}"
+prowlarr_container_image_self_build_repo: "https://github.com/linuxserver/docker-prowlarr.git"
+prowlarr_container_image_self_build_repo_version: "main"  # not "master"
+prowlarr_container_image_self_build_src_files_path: "{{ prowlarr_base_path }}/docker-src"
+prowlarr_container_image_self_build_dockerfile: "{{ 'Dockerfile' if prowlarr_architecture == 'amd64' else 'Dockerfile.aarch64' }}"  # arm32 is not supported
+
 # The base container network. It will be auto-created by this role if it doesn't exist already.
 prowlarr_container_network: "{{ prowlarr_identifier }}"
 

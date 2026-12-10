@@ -33,6 +33,11 @@
         - env
         - labels
 
+    - name: Ensure Prowlarr image source files path does not exist
+      ansible.builtin.file:
+        path: "{{ plex_container_image_self_build_src_files_path }}"
+        state: absent
+
     - name: Ensure Prowlarr local data path does not exist if empty
       ansible.builtin.command:
         cmd: "rmdir {{ prowlarr_data_path }}"

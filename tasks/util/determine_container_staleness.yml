@@ -43,7 +43,7 @@
     - name: Inspect Prowlarr container image
       vars:
         # The same image that the systemd service creates the container from.
-        image: "{{ prowlarr_container_image }}"
+        image: "{{ prowlarr_container_image_self_build_name if prowlarr_container_image_self_build else prowlarr_container_image }}"
       ansible.builtin.command:
         cmd: "{{ devture_systemd_docker_base_host_command_docker }} image inspect --format={{ '{{' }}.Id{{ '}}' }} {{ image }}"
       register: prowlarr_container_staleness_image_inspect_result
