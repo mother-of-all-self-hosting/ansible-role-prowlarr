@@ -13,6 +13,8 @@
   when: "lookup('ansible.builtin.varnames', ('^' + item.old + '$'), wantlist=True) | length > 0"
   with_items:
     - { "old": "prowlarr_arch", "new": "prowlarr_architecture" }
+    - { "old": "prowlarr_http_header_xss_protection", "new": "<removed> (deprecated; use prowlarr_http_header_content_security_policy instead)" }
+    - { "old": "prowlarr_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Prowlarr settings not defined
   ansible.builtin.fail:
